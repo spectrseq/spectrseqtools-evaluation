@@ -3,8 +3,8 @@ include: "common.smk"
 
 rule plot_prediction:
     input:
-        pred_fragments="results/prediction/{modus}/{seq}/{num_replicates}.tsv",
-        pred_seq="results/prediction/{modus}/{seq}/{num_replicates}.fasta",
+        pred_fragments="results/prediction/{modus}/{seq}/{num_replicates}.predicted_fragments.tsv",
+        pred_seq="results/prediction/{modus}/{seq}/{num_replicates}.predicted_sequence.tsv",
         meta="data/{modus}/{seq}/{num_replicates}.preprocessed.meta.yaml",
         sim="data/{modus}/{seq}/{num_replicates}.tsv",
         alphabet="workflow/resources/masses.including_synthetic.tsv",
@@ -45,7 +45,7 @@ rule plot_prediction:
 rule evaluate_simulation:
     input:
         pred=collect_simulations(
-            "results/prediction/simulation/{seq}/{num_replicates}.fasta"
+            "results/prediction/simulation/{seq}/{num_replicates}.predicted_sequence.tsv"
         ),
         meta=collect_simulations(
             "data/simulation/{seq}/{num_replicates}.preprocessed.meta.yaml"
@@ -99,7 +99,7 @@ rule evaluate_comparison_study:
     input:
         pred=lambda wildcards: collect_comparison_studies(
             wildcards.parameter,
-            "results/comparison_study/{parameter}/{value}/sim_{id}/sample.fasta",
+            "results/comparison_study/{parameter}/{value}/sim_{id}/sample.predicted_sequence.tsv",
         ),
         meta=lambda wildcards: collect_comparison_studies(
             wildcards.parameter,
@@ -161,7 +161,8 @@ rule evaluate_optimization_study:
     input:
         pred=lambda wildcards: collect_optimizations(
             wildcards.parameter,
-            "results/optimization/{parameter}/{value}/{seq}/sample.fasta",
+            "results/optimization/{parameter}/{value}/{"
+            "seq}/sample.predicted_sequence.tsv",
         ),
         meta=lambda wildcards: collect_optimizations(
             wildcards.parameter,
@@ -222,7 +223,7 @@ rule plot_evaluation_for_optimization_study:
 rule evaluate_experiment:
     input:
         pred=collect_experiments(
-            "results/prediction/experiment/{seq}/{num_replicates}.fasta"
+            "results/prediction/experiment/{seq}/{num_replicates}.predicted_sequence.tsv"
         ),
         meta=collect_experiments(
             "data/experiment/{seq}/{num_replicates}.preprocessed.meta.yaml"
@@ -275,7 +276,7 @@ rule plot_evaluation_for_experiment:
 rule plot_spectra:
     input:
         raw_fragments="data/{modus}/{seq}/{num_replicates}.standard_unit_fragments.tsv",
-        pred_fragments="results/prediction/{modus}/{seq}/{num_replicates}.tsv",
+        pred_fragments="results/prediction/{modus}/{seq}/{num_replicates}.predicted_fragments.tsv",
     output:
         report(
             "results/plots/spectra/{modus}/{seq}/{num_replicates}.html",

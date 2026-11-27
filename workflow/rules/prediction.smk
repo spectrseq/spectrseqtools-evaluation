@@ -32,8 +32,8 @@ rule predict_experimental_sequence:
         alphabet="data/experiment/{seq}/{num_replicates}.singletons.tsv",
     output:
         su_fragments="data/experiment/{seq}/{num_replicates}.standard_unit_fragments.tsv",
-        predictions="results/prediction/experiment/{seq}/{num_replicates}.tsv",
-        sequence="results/prediction/experiment/{seq}/{num_replicates}.fasta",
+        predictions="results/prediction/experiment/{seq}/{num_replicates}.predicted_fragments.tsv",
+        sequence="results/prediction/experiment/{seq}/{num_replicates}.predicted_sequence.tsv",
     log:
         "logs/prediction/experiment/{seq}/{num_replicates}.log",
     benchmark:
@@ -56,7 +56,6 @@ rule predict_experimental_sequence:
         "--alphabet {input.alphabet} "
         "--fragment-predictions {output.predictions} "
         "--sequence-prediction {output.sequence} "
-        "--sequence-name 'spectrseqtools_prediction_{wildcards.seq}' "
         "--solver {params.solver} "
         "--threads {threads} "
         "--length-estimator-metric {params.length_estimator} "
@@ -71,8 +70,8 @@ rule predict_simulated_sequence:
         alphabet="data/simulation/{seq}/{num_replicates}.singletons.tsv",
     output:
         su_fragments="data/simulation/{seq}/{num_replicates}.standard_unit_fragments.tsv",
-        predictions="results/prediction/simulation/{seq}/{num_replicates}.tsv",
-        sequence="results/prediction/simulation/{seq}/{num_replicates}.fasta",
+        predictions="results/prediction/simulation/{seq}/{num_replicates}.predicted_fragments.tsv",
+        sequence="results/prediction/simulation/{seq}/{num_replicates}.predicted_sequence.tsv",
     log:
         "logs/prediction/simulation/{seq}/{num_replicates}.log",
     benchmark:
@@ -90,7 +89,6 @@ rule predict_simulated_sequence:
         "--alphabet {input.alphabet} "
         "--fragment-predictions {output.predictions} "
         "--sequence-prediction {output.sequence} "
-        "--sequence-name 'spectrseqtools_prediction_from_sim_{wildcards.seq}' "
         "--solver {params.solver} "
         "--threads {threads} "
         "--length-estimator-metric {params.length_estimator} "
@@ -103,8 +101,8 @@ rule predict_sequence_for_comparison_study:
         meta="comparison_study/{parameter}/{value}/{seq}/sample.preprocessed.meta.yaml",
         alphabet="comparison_study/{parameter}/{value}/{seq}/sample.singletons.tsv",
     output:
-        predictions="results/comparison_study/{parameter}/{value}/{seq}/sample.tsv",
-        sequence="results/comparison_study/{parameter}/{value}/{seq}/sample.fasta",
+        predictions="results/comparison_study/{parameter}/{value}/{seq}/sample.predicted_fragments.tsv",
+        sequence="results/comparison_study/{parameter}/{value}/{seq}/sample.predicted_sequence.tsv",
     log:
         "logs/comparison_study/{parameter}/{value}/{seq}/prediction.log",
     benchmark:
@@ -122,7 +120,6 @@ rule predict_sequence_for_comparison_study:
         "--alphabet {input.alphabet} "
         "--fragment-predictions {output.predictions} "
         "--sequence-prediction {output.sequence} "
-        "--sequence-name 'spectrseqtools_prediction_from_sim_{wildcards.seq}' "
         "--solver {params.solver} "
         "--threads {threads} "
         "--length-estimator-metric {params.length_estimator} "
@@ -135,8 +132,8 @@ rule predict_sequence_for_optimization_study:
         meta="data/experiment/{seq}/0.preprocessed.meta.yaml",
         alphabet="data/experiment/{seq}/0.singletons.tsv",
     output:
-        predictions="results/optimization/{parameter}/{value}/{seq}/sample.tsv",
-        sequence="results/optimization/{parameter}/{value}/{seq}/sample.fasta",
+        predictions="results/optimization/{parameter}/{value}/{seq}/sample.predicted_fragments.tsv",
+        sequence="results/optimization/{parameter}/{value}/{seq}/sample.predicted_sequence.tsv",
     log:
         "logs/optimization/{parameter}/{value}/{seq}/sample.log",
     benchmark:
@@ -179,7 +176,6 @@ rule predict_sequence_for_optimization_study:
         "--alphabet {input.alphabet} "
         "--fragment-predictions {output.predictions} "
         "--sequence-prediction {output.sequence} "
-        "--sequence-name 'spectrseqtools_prediction_{wildcards.seq}' "
         "--solver {params.solver} "
         "--threads {threads} "
         "--intensity-cutoff-percentile {params.intensity_cutoff} "
