@@ -1,5 +1,5 @@
 wildcard_constraints:
-    value="[0-9a-zA-Z_]+",
+    value="[0-9]+",
 
 
 rule simulate_metadata_for_comparison_study:
@@ -26,22 +26,8 @@ rule simulate_metadata_for_comparison_study:
         "../envs/spectrseqtools.yaml"
     threads: 1
     params:
-        start_tag=lambda wildcards: (
-            wildcards.value.split("__")[0]
-            if wildcards.parameter == "tags"
-            else lookup(
-                dpath=f"comparison/studies/{wildcards.parameter}/tags",
-                within=config,
-            )[0].split("__")[0]
-        ),
-        end_tag=lambda wildcards: (
-            wildcards.value.split("__")[1]
-            if wildcards.parameter == "tags"
-            else lookup(
-                dpath=f"comparison/studies/{wildcards.parameter}/tags",
-                within=config,
-            )[0].split("__")[1]
-        ),
+        start_tag=config["fragmentation_params"]["5_prime_tag"],
+        end_tag=config["fragmentation_params"]["3_prime_tag"],
         num_seqs=lookup(
             dpath="comparison/num_sequences",
             within=config,
@@ -81,6 +67,7 @@ rule simulate_metadata_for_comparison_study:
 
 rule simulate_for_comparison_study:
     input:
+        elements=workflow.source_path("../resources/element_masses.tsv"),
         meta="comparison_study/{parameter}/{value}/{seq}/sample.meta.yaml",
     output:
         fragments="comparison_study/{parameter}/{value}/{seq}/sample.tsv",
@@ -132,6 +119,7 @@ rule simulate_for_comparison_study:
         ),
     shell:
         "spectrseqtools simulation fragments "
+        "--elements {input.elements} "
         "--input {input.meta} "
         "--fragments {output.fragments} "
         "--singletons {output.singletons} "
@@ -172,6 +160,7 @@ rule simulate_metadata_for_simulation:
 
 rule simulate_custom_fragments:
     input:
+        elements=workflow.source_path("../resources/element_masses.tsv"),
         meta="data/simulation/{seq}/{num_replicates}.meta.yaml",
     output:
         fragments="data/simulation/{seq}/{num_replicates}.tsv",
@@ -207,6 +196,7 @@ rule simulate_custom_fragments:
         ),
     shell:
         "spectrseqtools simulation fragments "
+        "--elements {input.elements} "
         "--input {input.meta} "
         "--fragments {output.fragments} "
         "--singletons {output.singletons} "
