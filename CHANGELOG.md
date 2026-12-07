@@ -1,5 +1,12 @@
 # Changelog
 
+## [1.3.0](https://github.com/spectrseq/spectrseqtools-evaluation/compare/v1.2.0...v1.3.0) (2026-12-07)
+
+
+### Features
+
+* allow comparison of tags ([#34](https://github.com/spectrseq/spectrseqtools-evaluation/issues/34)) ([ba7b258](https://github.com/spectrseq/spectrseqtools-evaluation/commit/ba7b258df0c1c74cf61579586dcfc69d3d66f9f1))
+
 ## [1.2.0](https://github.com/spectrseq/spectrseqtools-evaluation/compare/v1.1.0...v1.2.0) (2026-07-28)
 
 
