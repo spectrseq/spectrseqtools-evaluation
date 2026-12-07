@@ -1,3 +1,7 @@
+import random
+import os
+
+
 def has_custom_percentile(wildcards):
     for item in lookup(dpath="experiment", within=config):
         if item["seq"] == wildcards.seq:
@@ -45,26 +49,21 @@ def collect_comparison_studies(param: str, *patterns):
     sim = lookup(dpath=f"comparison/studies/{param}", within=config)
     for modification_rate in sim["modification_rate"]:
         for seq_len in sim["sequence_length"]:
-            for tags in sim["tags"]:
-                for id in range(
-                    lookup(dpath="comparison/num_sequences", within=config)
-                ):
-                    if param == "modification_rate":
-                        values = [modification_rate]
-                    elif param == "sequence_length":
-                        values = [seq_len]
-                    elif param == "tags":
-                        values = [tags]
-                    else:
-                        values = sim[param]
+            for id in range(lookup(dpath="comparison/num_sequences", within=config)):
+                if param == "modification_rate":
+                    values = [modification_rate]
+                elif param == "sequence_length":
+                    values = [seq_len]
+                else:
+                    values = sim[param]
 
-                    for value in values:
-                        retval += collect(
-                            patterns,
-                            parameter=param,
-                            value=value,
-                            id=id + 1,
-                        )
+                for value in values:
+                    retval += collect(
+                        patterns,
+                        parameter=param,
+                        value=value,
+                        id=id + 1,
+                    )
     return retval
 
 
