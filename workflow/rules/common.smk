@@ -50,7 +50,9 @@ def collect_comparison_studies(param: str, *patterns):
     for modification_rate in sim["modification_rate"]:
         for seq_len in sim["sequence_length"]:
             for tags in sim["tags"]:
-                for id in range(lookup(dpath="comparison/num_sequences", within=config)):
+                for id in range(
+                    lookup(dpath="comparison/num_sequences", within=config)
+                ):
                     if param == "modification_rate":
                         values = [modification_rate]
                     elif param == "sequence_length":
