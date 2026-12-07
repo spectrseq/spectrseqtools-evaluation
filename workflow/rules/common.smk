@@ -1,7 +1,3 @@
-import random
-import os
-
-
 def has_custom_percentile(wildcards):
     for item in lookup(dpath="experiment", within=config):
         if item["seq"] == wildcards.seq:
