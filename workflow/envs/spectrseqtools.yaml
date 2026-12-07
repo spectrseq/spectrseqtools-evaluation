@@ -30,8 +30,7 @@ dependencies:
   - maturin >=1.11,<2.0
   - pip
   - pip:
-#    - -e /home/laura/Uni/RNA/Git/spectrseqtools
-    - git+https://github.com/spectrseq/spectrseqtools.git
+    - spectrseqtools>=0.3,<0.4
     - dbscan1d >=0.2.3,<0.3
     - pulp >=2.3.0,<3.0
     - ddargparse >=1.0.1,<1.1
